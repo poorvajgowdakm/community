@@ -58,6 +58,7 @@ export default function StudentPortal() {
   const { data, currentUser, submitQuest, submitAssessment, addFeedback } = useApp();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [selectedQuest, setSelectedQuest] = useState(null);
+  const [lang, setLang] = useState('kn');
   const [questResponse, setQuestResponse] = useState('');
   const [quizAnswers, setQuizAnswers] = useState({});
   const [trackFilter, setTrackFilter] = useState('all');
@@ -578,68 +579,114 @@ export default function StudentPortal() {
 
       {/* Quest Modal */}
       {selectedQuest && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button
-              onClick={() => setSelectedQuest(null)}
-              className="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:bg-slate-100 cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <span className="px-2.5 py-1 rounded-lg bg-[#D1FAE5] text-emerald-800 text-xs font-bold">
-              {selectedQuest.coMapping.join(', ')} • +{selectedQuest.xpReward} XP
-            </span>
-            <h3 className="text-xl font-bold text-slate-900 mt-3">{selectedQuest.title}</h3>
-            <p className="text-sm text-slate-600 mt-2">{selectedQuest.description}</p>
-
-            <div className="mt-4 p-4 rounded-2xl bg-[#F8FAF9] border border-slate-100">
-              <p className="text-xs font-bold text-slate-500 uppercase mb-1">Instructions</p>
-              <p className="text-sm text-slate-700">{selectedQuest.instructions}</p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4">
+          <div className="bg-card rounded-card max-w-2xl w-full p-6 border border-rule relative max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-1 rounded-pill bg-mint text-accent-deep text-xs font-semibold tabular-nums">
+                  {selectedQuest.totalMarks || 20} Marks
+                </span>
+                {selectedQuest.languageToggle && (
+                  <button
+                    type="button"
+                    onClick={() => setLang((prev) => (prev === 'kn' ? 'en' : 'kn'))}
+                    className="hm-btn text-xs min-h-[34px] px-3"
+                  >
+                    {lang === 'kn' ? 'Switch to English' : 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ'}
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedQuest(null)}
+                className="p-2 rounded-stock text-muted hover:bg-paper-2 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
-            {selectedQuest.quiz && (
-              <div className="mt-4 space-y-3">
-                <p className="text-xs font-bold text-slate-500 uppercase">Quick Check Quiz</p>
-                {selectedQuest.quiz.map((qz, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <p className="text-xs font-semibold text-slate-800 mb-2">{qz.question}</p>
-                    <div className="space-y-1.5">
-                      {qz.options.map((opt, oIdx) => (
-                        <label key={oIdx} className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                          <input
-                            type="radio"
-                            name={`q-${idx}`}
-                            checked={quizAnswers[idx] === oIdx}
-                            onChange={() => setQuizAnswers((prev) => ({ ...prev, [idx]: oIdx }))}
-                          />
-                          {opt}
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+            <h3 className="text-xl font-semibold text-ink">
+              {typeof selectedQuest.title === 'object' ? selectedQuest.title[lang] : selectedQuest.title}
+            </h3>
+            <p className="text-sm text-muted mt-1">
+              {typeof selectedQuest.description === 'object' ? selectedQuest.description[lang] : selectedQuest.description}
+            </p>
 
-            <form onSubmit={handleQuestSubmit} className="mt-4 space-y-3">
-              <label className="block text-xs font-semibold text-slate-700">
-                Your Submission ({selectedQuest.submissionFormat})
-              </label>
-              <textarea
-                rows={4}
-                required
-                value={questResponse}
-                onChange={(e) => setQuestResponse(e.target.value)}
-                placeholder="Write your observation, solution, or reflection..."
-                className="w-full p-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#10B981]"
-              />
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white font-semibold text-sm cursor-pointer"
+            {selectedQuest.sections ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  let score = 0;
+                  let qIndex = 0;
+                  selectedQuest.sections.forEach((sec) => {
+                    sec.questions.forEach((q) => {
+                      if (quizAnswers[qIndex] === q.correct) {
+                        score += q.marks || 2;
+                      }
+                      qIndex += 1;
+                    });
+                  });
+                  submitQuest(selectedQuest.id, student.id, `Score: ${score}/${selectedQuest.totalMarks}`, score);
+                  setSelectedQuest(null);
+                }}
+                className="mt-5 space-y-6"
               >
-                Submit Quest for Review
-              </button>
-            </form>
+                {(() => {
+                  let globalIdx = 0;
+                  return selectedQuest.sections.map((sec, sIdx) => (
+                    <div key={sIdx} className="space-y-3">
+                      <h4 className="text-sm font-semibold text-ink border-b border-rule pb-1.5">
+                        {typeof sec.heading === 'object' ? sec.heading[lang] : sec.heading}
+                      </h4>
+                      {sec.questions.map((q) => {
+                        const idx = globalIdx++;
+                        return (
+                          <div key={idx} className="p-4 rounded-stock bg-paper border border-rule space-y-2.5">
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="text-sm font-medium text-ink">
+                                <span className="tabular-nums font-semibold mr-1.5">{idx + 1}.</span>
+                                {typeof q.text === 'object' ? q.text[lang] : q.text}
+                              </p>
+                              <span className="text-xs font-semibold text-muted shrink-0 tabular-nums">
+                                {q.marks || 2}m
+                              </span>
+                            </div>
+
+                            {q.code && (
+                              <pre className="p-3 rounded-input bg-ink text-paper text-xs font-mono overflow-x-auto" lang="en">
+                                <code>{q.code}</code>
+                              </pre>
+                            )}
+
+                            <div className="space-y-1.5 pt-1">
+                              {q.options.map((opt, oIdx) => (
+                                <label
+                                  key={oIdx}
+                                  className="flex items-center gap-2.5 p-2 rounded-input hover:bg-paper-2 text-sm text-ink-2 cursor-pointer"
+                                >
+                                  <input
+                                    type="radio"
+                                    name={`q-${idx}`}
+                                    required
+                                    checked={quizAnswers[idx] === oIdx}
+                                    onChange={() => setQuizAnswers((prev) => ({ ...prev, [idx]: oIdx }))}
+                                  />
+                                  <span>{typeof opt === 'object' ? opt[lang] : opt}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ));
+                })()}
+
+                <button type="submit" className="hm-btn hm-btn--primary w-full">
+                  Submit Answers ({selectedQuest.totalMarks} Marks)
+                </button>
+              </form>
+            ) : null}
           </div>
         </div>
       )}

@@ -14,6 +14,7 @@ export default function AuthModal({ isOpen, initialRole = 'student', onClose }) 
   const [trackId, setTrackId] = useState('builders');
   const [motive, setMotive] = useState('STEM Literacy');
   const [showPassword, setShowPassword] = useState(false);
+  const [showVolPicker, setShowVolPicker] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
 
@@ -265,34 +266,56 @@ export default function AuthModal({ isOpen, initialRole = 'student', onClose }) 
           </div>
         )}
 
-        {/* One-Click Demo Login */}
-        <div className="mt-6 pt-5 border-t border-slate-100">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">
-            Instant Demo Access (Password: demo123)
+        {/* Quick Direct Access */}
+        <div className="mt-6 pt-5 border-t border-slate-200">
+          <p className="text-xs font-semibold text-slate-500 mb-3 text-center">
+            Quick Portal Login
           </p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
-              onClick={() => handleDemo('student')}
-              className="py-2 px-2 rounded-xl bg-[#D1FAE5] hover:bg-emerald-200 text-emerald-900 text-xs font-semibold transition-colors cursor-pointer"
+              onClick={() => setShowVolPicker((prev) => !prev)}
+              className="py-2.5 px-3 rounded-xl bg-paper-2 hover:bg-paper-3 text-ink text-xs font-semibold border border-rule transition-colors cursor-pointer"
             >
-              Demo Student
+              Volunteer Login (3)
             </button>
             <button
               type="button"
-              onClick={() => handleDemo('volunteer')}
-              className="py-2 px-2 rounded-xl bg-[#E0F2FE] hover:bg-sky-200 text-sky-900 text-xs font-semibold transition-colors cursor-pointer"
+              onClick={() => {
+                const res = login('preethamms@mail', 'skill@123', 'admin');
+                if (res.ok) onClose();
+                else setError(res.error);
+              }}
+              className="py-2.5 px-3 rounded-xl bg-accent hover:bg-accent-deep text-accent-ink text-xs font-semibold transition-colors cursor-pointer"
             >
-              Demo Volunteer
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemo('admin')}
-              className="py-2 px-2 rounded-xl bg-[#EDE9FE] hover:bg-purple-200 text-purple-900 text-xs font-semibold transition-colors cursor-pointer"
-            >
-              Demo Admin
+              Admin Login (Preetham M S)
             </button>
           </div>
+
+          {showVolPicker && (
+            <div className="mt-3 p-3 rounded-xl bg-paper border border-rule space-y-2">
+              <p className="text-xs font-semibold text-muted">Select Volunteer:</p>
+              {[
+                { name: 'Poorvaj Gowda K M', email: 'poorvajgowdakm@mail', track: 'Explorers' },
+                { name: 'S K Jagdeesh', email: 'skjagdeesh@mail', track: 'Builders' },
+                { name: 'Prajwal Kumar P', email: 'prajwalkumarp@mail', track: 'Pathfinders' },
+              ].map((v) => (
+                <button
+                  key={v.email}
+                  type="button"
+                  onClick={() => {
+                    const res = login(v.email, 'skill@123', 'volunteer');
+                    if (res.ok) onClose();
+                    else setError(res.error);
+                  }}
+                  className="w-full text-left px-3 py-2 rounded-lg bg-card hover:bg-paper-2 border border-rule text-xs font-semibold text-ink flex items-center justify-between cursor-pointer"
+                >
+                  <span>{v.name}</span>
+                  <span className="text-muted font-normal">{v.track}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

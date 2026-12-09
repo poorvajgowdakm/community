@@ -48,10 +48,16 @@ export default function VolunteerPortal() {
   const [activeTab, setActiveTab] = useState('dashboard');
 
   const volunteer = data.volunteers.find((v) => v.id === currentUser?.profileId) || data.volunteers[0];
-  const mySchools = data.schools.filter((s) => volunteer.schoolIds.includes(s.id));
-  const myGroups = data.studentGroups.filter((g) => g.volunteerId === volunteer.id);
+  const assignedTrackId = volunteer?.trackId;
+  const allowedTracks = assignedTrackId
+    ? LEARNING_TRACKS.filter((t) => t.id === assignedTrackId)
+    : LEARNING_TRACKS;
+  const mySchools = (data.schools || []).filter((s) => (volunteer?.schoolIds || [volunteer?.schoolId]).includes(s.id));
+  const myGroups = (data.studentGroups || []).filter((g) => g.volunteerId === volunteer?.id);
   const myGroupIds = myGroups.map((g) => g.id);
-  const myStudents = data.students.filter((s) => myGroupIds.includes(s.groupId));
+  const myStudents = data.students.filter((s) =>
+    assignedTrackId ? s.trackId === assignedTrackId : myGroupIds.includes(s.groupId)
+  );
   const myStudentIds = myStudents.map((s) => s.id);
   const mySessions = data.mentoringSessions.filter((ses) => ses.volunteerId === volunteer.id);
   const mySubmissions = data.questSubmissions.filter((sub) => myStudentIds.includes(sub.studentId));
@@ -63,7 +69,7 @@ export default function VolunteerPortal() {
   // Create Quest form
   const [qTitle, setQTitle] = useState('');
   const [qDesc, setQDesc] = useState('');
-  const [qTrack, setQTrack] = useState('builders');
+  const [qTrack, setQTrack] = useState(assignedTrackId || 'explorers');
   const [qCo, setQCo] = useState('CO1');
   const [qGroup, setQGroup] = useState(myGroups[0]?.id || '');
   const [qXp, setQXp] = useState(100);
@@ -343,7 +349,7 @@ export default function VolunteerPortal() {
                   onChange={(e) => setQTrack(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-slate-200 text-sm"
                 >
-                  {LEARNING_TRACKS.map((t) => (
+                  {allowedTracks.map((t) => (
                     <option key={t.id} value={t.id}>{t.name}</option>
                   ))}
                 </select>
@@ -378,7 +384,9 @@ export default function VolunteerPortal() {
               <div key={sub.id} className="bg-white rounded-3xl p-5 border border-slate-200/80">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-sm font-bold text-slate-900">{stu?.name} — {q?.title}</p>
+                    <p className="text-sm font-bold text-slate-900">
+                      {stu?.name || 'Student'} — {typeof q?.title === 'object' ? q.title.en : (q?.title || sub.questId)}
+                    </p>
                     <p className="text-xs text-slate-400">Submitted: {sub.submittedAt}</p>
                   </div>
                   <span

@@ -529,24 +529,70 @@ export default function AdminPortal() {
       )}
 
       {activeTab === 'reports' && (
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/80 max-w-xl">
-          <h3 className="text-lg font-bold text-slate-900 mb-2">Programme Impact Reports</h3>
-          <p className="text-sm text-slate-600 mb-5">
-            Export live calculated school and student engagement metrics as CSV or print as PDF.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button
-              onClick={exportImpactCSV}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#10B981] text-white text-sm font-semibold cursor-pointer"
-            >
-              <Download className="w-4 h-4" /> Export CSV Report
-            </button>
-            <button
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold cursor-pointer"
-            >
-              <Printer className="w-4 h-4" /> Print / Save PDF
-            </button>
+        <div className="space-y-6">
+          <div className="bg-card rounded-card p-6 border border-rule">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <div>
+                <h3 className="text-lg font-semibold text-ink">Student Test Results &amp; Attendance</h3>
+                <p className="text-sm text-muted">
+                  Live record of all students who attended and their marks.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  onClick={exportImpactCSV}
+                  className="hm-btn hm-btn--primary text-sm"
+                >
+                  <Download className="w-4 h-4" /> Export CSV Report
+                </button>
+                <button
+                  onClick={() => window.print()}
+                  className="hm-btn text-sm"
+                >
+                  <Printer className="w-4 h-4" /> Print / Save PDF
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-rule text-muted">
+                    <th className="py-2.5 pr-4 font-semibold">Student Name</th>
+                    <th className="py-2.5 pr-4 font-semibold">Quest</th>
+                    <th className="py-2.5 pr-4 font-semibold">Marks</th>
+                    <th className="py-2.5 pr-4 font-semibold">Status</th>
+                    <th className="py-2.5 font-semibold">Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {(data.questSubmissions || []).length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-muted">
+                        No student test submissions recorded yet.
+                      </td>
+                    </tr>
+                  ) : (
+                    (data.questSubmissions || []).map((sub) => {
+                      const stu = data.students.find((s) => s.id === sub.studentId);
+                      const q = data.quests.find((item) => item.id === sub.questId);
+                      const qTitle = typeof q?.title === 'object' ? q.title.en : (q?.title || sub.questId);
+                      return (
+                        <tr key={sub.id} className="border-b border-rule/60">
+                          <td className="py-2.5 pr-4 font-medium text-ink">{stu?.name || sub.studentName || 'Student'}</td>
+                          <td className="py-2.5 pr-4 text-ink-2">{qTitle}</td>
+                          <td className="py-2.5 pr-4 font-semibold text-ink tabular-nums">
+                            {sub.score ?? sub.marks ?? 0} / {q?.totalMarks ?? 20}
+                          </td>
+                          <td className="py-2.5 pr-4 capitalize text-ink-2">{sub.status || 'submitted'}</td>
+                          <td className="py-2.5 text-muted tabular-nums">{sub.submittedAt || '-'}</td>
+                        </tr>
+                      );
+                    })
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
