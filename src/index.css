@@ -1,22 +1,96 @@
+/* Hallmark · shape: Editorial · genre: editorial · theme: custom (Editorial Paper & Ink, design/DESIGN.md) · redesign: full
+ * hero: Banner · nav: masthead · footer: statement · imagery: the product · signature: editorial serif masthead & interactive 5-step workbook
+ * axes: light/serif-sans/forest-green · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  html,
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #F8FAF9;
-    color: #1E293B;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
   }
 }
 
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+.hm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-stock);
+  min-height: 44px;
+  padding: 0 1.15rem;
+  font-weight: 600;
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  transition: background-color 140ms var(--ease-snap), border-color 140ms var(--ease-snap), transform 140ms var(--ease-snap);
+  cursor: pointer;
 }
 
-.animate-float-slow {
-  animation: floatSlow 4s ease-in-out infinite;
+.hm-btn:hover {
+  background-color: var(--color-paper-2);
+  border-color: var(--color-edge);
+}
+
+.hm-btn:active {
+  transform: translateY(1px);
+}
+
+.hm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hm-btn--primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.hm-btn--primary:hover {
+  background-color: var(--color-accent-deep);
+  border-color: var(--color-accent-deep);
+}
+
+.hm-mark {
+  background-color: var(--color-mint);
+  color: var(--color-accent-deep);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

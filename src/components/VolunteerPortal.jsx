@@ -337,18 +337,6 @@ export default function VolunteerPortal() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Course Outcome</label>
-                <select
-                  value={qCo}
-                  onChange={(e) => setQCo(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-sm"
-                >
-                  {COURSE_OUTCOMES.map((co) => (
-                    <option key={co.id} value={co.id}>{co.code}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">Learning Track</label>
                 <select
                   value={qTrack}

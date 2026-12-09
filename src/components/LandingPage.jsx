@@ -27,35 +27,35 @@ export default function LandingPage({ onOpenAuth }) {
       title: '1. Admin Assigns Volunteer',
       desc: 'Programme Admin maps Priya Nair to Vidya Mandir Public School (Bengaluru) with an Environmental Awareness motive.',
       badge: 'Admin Impact Hub',
-      color: 'bg-[#EDE9FE] text-purple-800 border-purple-200',
+      surface: 'bg-paper-2 border-rule text-ink',
     },
     {
       role: 'Volunteer',
       title: '2. Volunteer Manages School & Assigns Quest',
-      desc: 'Priya creates & assigns "Design a Waste Segregation Campaign" (CO4) to Green Innovators.',
+      desc: 'Priya creates & assigns "Design a Waste Segregation Campaign" to Green Innovators.',
       badge: 'YouthConnect',
-      color: 'bg-[#E0F2FE] text-sky-800 border-sky-200',
+      surface: 'bg-paper-2 border-rule text-ink',
     },
     {
       role: 'Student',
       title: '3. Student Completes Quest',
       desc: 'Aarav Sharma (Class 9) completes the 3-bin classroom campaign and submits his reflection.',
       badge: 'SkillQuest',
-      color: 'bg-[#D1FAE5] text-emerald-800 border-emerald-200',
+      surface: 'bg-mint/25 border-rule text-ink',
     },
     {
       role: 'Volunteer',
       title: '4. Volunteer Reviews & Awards XP',
       desc: 'Priya reviews the submission, gives a 5/5 rubric score, and awards +130 XP & the Eco Champion badge.',
       badge: 'Verification',
-      color: 'bg-[#FEF3C7] text-amber-800 border-amber-200',
+      surface: 'bg-accent/25 border-rule text-ink',
     },
     {
       role: 'Admin',
       title: '5. Admin Measures Programme Impact',
-      desc: 'CO4 completion, school engagement, and normalized skill gain update live in the Impact Hub.',
+      desc: 'Quest completion, school engagement, and skill gain update live in the Impact Hub.',
       badge: 'Live Analytics',
-      color: 'bg-[#D1FAE5] text-emerald-900 border-emerald-300',
+      surface: 'bg-mint/25 border-rule text-ink',
     },
   ];
 
@@ -66,38 +66,39 @@ export default function LandingPage({ onOpenAuth }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAF9] text-slate-800">
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#10B981] text-white flex items-center justify-center shadow-sm">
+    <div className="min-h-screen bg-paper text-ink">
+      {/* Masthead */}
+      <header className="sticky top-0 z-40 bg-paper border-b border-rule">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-6">
+          <a href="#home" className="group flex items-center gap-2.5 text-ink no-underline">
+            <span className="w-9 h-9 rounded-stock bg-accent text-accent-ink flex items-center justify-center border border-rule transition-transform duration-150 group-hover:-translate-y-0.5 motion-reduce:transform-none">
               <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-bold text-lg tracking-tight text-slate-900">SkillQuest</span>
-              <span className="font-bold text-lg tracking-tight text-[#10B981]"> Connect</span>
-            </div>
-          </div>
+            </span>
+            <span className="font-display font-semibold text-lg tracking-tight text-ink transition-colors duration-150 group-hover:text-accent">
+              SkillQuest Connect
+            </span>
+          </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-            <a href="#home" className="hover:text-[#10B981] transition-colors">Home</a>
-            <a href="#about" className="hover:text-[#10B981] transition-colors">About</a>
-            <a href="#how-it-works" className="hover:text-[#10B981] transition-colors">How It Works</a>
-            <a href="#tracks" className="hover:text-[#10B981] transition-colors">Learning Tracks</a>
-            <a href="#impact" className="hover:text-[#10B981] transition-colors">Our Impact</a>
+          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+            <a href="#home" className="hover:text-ink transition-colors">Home</a>
+            <a href="#about" className="hover:text-ink transition-colors">About</a>
+            <a href="#how-it-works" className="hover:text-ink transition-colors">How It Works</a>
+            <a href="#tracks" className="hover:text-ink transition-colors">Learning Tracks</a>
+            <a href="#impact" className="hover:text-ink transition-colors">Our Impact</a>
           </nav>
 
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => onOpenAuth('student')}
-              className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-[#10B981] transition-colors cursor-pointer"
+              className="hm-btn text-sm"
             >
               Login
             </button>
             <button
+              type="button"
               onClick={() => onOpenAuth('student')}
-              className="px-4 py-2 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer"
+              className="hm-btn hm-btn--primary text-sm"
             >
               Get Started
             </button>
@@ -105,92 +106,62 @@ export default function LandingPage({ onOpenAuth }) {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section id="home" className="pt-14 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D1FAE5] text-emerald-800 text-xs font-semibold mb-6">
-              <Sparkles className="w-3.5 h-3.5" />
-              Learn Together. Play Together. Grow Together.
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
-              Empowering Young Minds Through Learning and Community Mentoring.
+      {/* Hero Banner */}
+      <section id="home" className="scroll-mt-20 pt-12 pb-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 min-w-0">
+            <h1 className="text-4xl sm:text-5xl font-semibold text-ink leading-[1.05] tracking-tight break-words">
+              Learn together, <span className="hm-mark">grow together</span> with community mentors.
             </h1>
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-              Learn new skills, solve real-world problems, connect with mentors and create meaningful community impact.
+            <p className="mt-5 text-lg text-ink-2 leading-relaxed max-w-xl">
+              Solve real-world problems, earn quest XP, and build community impact.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-7 flex flex-wrap gap-4">
               <button
+                type="button"
                 onClick={() => onOpenAuth('student')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white font-semibold shadow-md shadow-emerald-500/20 transition-all cursor-pointer"
+                className="hm-btn hm-btn--primary"
               >
                 Get Started <ArrowRight className="w-4 h-4" />
               </button>
               <a
                 href="#tracks"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-200 hover:border-[#10B981] text-slate-700 font-semibold transition-all"
+                className="hm-btn no-underline"
               >
                 Explore Programmes
               </a>
             </div>
-
-            {/* Quick Portal Access Pills */}
-            <div className="mt-8 pt-6 border-t border-slate-200/80">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
-                Quick Demo Portal Access
-              </p>
-              <div className="flex flex-wrap gap-2.5">
-                <button
-                  onClick={() => onOpenAuth('student')}
-                  className="px-3.5 py-2 rounded-lg bg-[#D1FAE5]/70 hover:bg-[#D1FAE5] text-emerald-900 text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  Student Portal (SkillQuest)
-                </button>
-                <button
-                  onClick={() => onOpenAuth('volunteer')}
-                  className="px-3.5 py-2 rounded-lg bg-[#E0F2FE]/80 hover:bg-[#E0F2FE] text-sky-900 text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  Volunteer Portal (YouthConnect)
-                </button>
-                <button
-                  onClick={() => onOpenAuth('admin')}
-                  className="px-3.5 py-2 rounded-lg bg-[#EDE9FE]/80 hover:bg-[#EDE9FE] text-purple-900 text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  Admin Impact Hub
-                </button>
-              </div>
-            </div>
           </div>
 
-          {/* Friendly Bento Illustration Card */}
-          <div className="relative">
-            <div className="bg-white rounded-3xl p-6 shadow-xl shadow-slate-200/60 border border-slate-100">
+          {/* Card-stock Summary Sheet */}
+          <div className="lg:col-span-5">
+            <div className="bg-card rounded-card p-6 border border-rule">
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-[#D1FAE5]/60 rounded-2xl p-4 animate-float-slow">
-                  <div className="w-10 h-10 rounded-xl bg-[#10B981] text-white flex items-center justify-center mb-3">
+                <div className="bg-mint/25 rounded-stock p-4 border border-rule">
+                  <div className="w-10 h-10 rounded-input bg-mint text-ink flex items-center justify-center mb-3">
                     <Award className="w-5 h-5" />
                   </div>
-                  <p className="text-xs font-semibold text-emerald-900">Gamified Quests</p>
-                  <p className="text-2xl font-extrabold text-slate-900 mt-1">{data.quests.length} Missions</p>
-                  <p className="text-xs text-emerald-800 mt-1">XP, Badges & Streaks</p>
+                  <p className="text-xs font-medium text-ink-2">Gamified Quests</p>
+                  <p className="text-2xl font-semibold text-ink mt-1">{data.quests.length} Missions</p>
+                  <p className="text-xs text-muted mt-1">XP, Badges &amp; Streaks</p>
                 </div>
 
-                <div className="bg-[#E0F2FE]/70 rounded-2xl p-4">
-                  <div className="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center mb-3">
+                <div className="bg-paper-2 rounded-stock p-4 border border-rule">
+                  <div className="w-10 h-10 rounded-input bg-accent text-accent-ink flex items-center justify-center mb-3">
                     <Users className="w-5 h-5" />
                   </div>
-                  <p className="text-xs font-semibold text-sky-900">Active Mentors</p>
-                  <p className="text-2xl font-extrabold text-slate-900 mt-1">{data.volunteers.length} Volunteers</p>
-                  <p className="text-xs text-sky-800 mt-1">School-level guidance</p>
+                  <p className="text-xs font-medium text-ink-2">Active Mentors</p>
+                  <p className="text-2xl font-semibold text-ink mt-1">{data.volunteers.length} Volunteers</p>
+                  <p className="text-xs text-muted mt-1">School-level guidance</p>
                 </div>
 
-                <div className="col-span-2 bg-[#FEF3C7]/70 rounded-2xl p-4 flex items-center justify-between">
+                <div className="col-span-2 bg-paper-2 rounded-stock p-4 border border-rule flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs font-semibold text-amber-900">Course Outcome Alignment</p>
-                    <p className="text-base font-bold text-slate-900 mt-0.5">CO1 – CO6 Live Impact Tracker</p>
-                    <p className="text-xs text-amber-800 mt-1">Real-time evidence from field surveys & assessments</p>
+                    <p className="text-xs font-medium text-ink-2">Community Impact Alignment</p>
+                    <p className="text-base font-semibold text-ink mt-0.5">Live School &amp; Quest Impact Tracker</p>
+                    <p className="text-xs text-muted mt-1">Real-time evidence from field surveys &amp; assessments</p>
                   </div>
-                  <div className="w-12 h-12 rounded-2xl bg-amber-400 text-white flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-input bg-accent text-accent-ink flex items-center justify-center shrink-0">
                     <BarChart3 className="w-6 h-6" />
                   </div>
                 </div>
@@ -201,53 +172,52 @@ export default function LandingPage({ onOpenAuth }) {
       </section>
 
       {/* Live Community Impact Counters */}
-      <section id="impact" className="py-10 bg-white border-y border-slate-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="p-5 rounded-2xl bg-[#F8FAF9] border border-slate-100 text-center">
-              <Users className="w-6 h-6 text-[#10B981] mx-auto mb-2" />
-              <p className="text-3xl font-extrabold text-slate-900">{data.students.length}</p>
-              <p className="text-xs font-medium text-slate-500 mt-1">Registered Students</p>
+      <section id="impact" className="scroll-mt-20 py-12 bg-paper-2 border-y border-rule">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <Users className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink">{data.students.length}</p>
+              <p className="text-sm text-muted mt-1">Registered Students</p>
             </div>
-            <div className="p-5 rounded-2xl bg-[#F8FAF9] border border-slate-100 text-center">
-              <ShieldCheck className="w-6 h-6 text-sky-500 mx-auto mb-2" />
-              <p className="text-3xl font-extrabold text-slate-900">{data.volunteers.length}</p>
-              <p className="text-xs font-medium text-slate-500 mt-1">Active Volunteers</p>
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <ShieldCheck className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink">{data.volunteers.length}</p>
+              <p className="text-sm text-muted mt-1">Active Volunteers</p>
             </div>
-            <div className="p-5 rounded-2xl bg-[#F8FAF9] border border-slate-100 text-center">
-              <School className="w-6 h-6 text-purple-500 mx-auto mb-2" />
-              <p className="text-3xl font-extrabold text-slate-900">{data.schools.filter((s) => s.status === 'Active').length}</p>
-              <p className="text-xs font-medium text-slate-500 mt-1">Participating Schools</p>
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <School className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink">{data.schools.filter((s) => s.status === 'Active').length}</p>
+              <p className="text-sm text-muted mt-1">Participating Schools</p>
             </div>
-            <div className="p-5 rounded-2xl bg-[#F8FAF9] border border-slate-100 text-center">
-              <CalendarCheck className="w-6 h-6 text-amber-500 mx-auto mb-2" />
-              <p className="text-3xl font-extrabold text-slate-900">{data.mentoringSessions.length}</p>
-              <p className="text-xs font-medium text-slate-500 mt-1">Mentoring Sessions</p>
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <CalendarCheck className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink">{data.mentoringSessions.length}</p>
+              <p className="text-sm text-muted mt-1">Mentoring Sessions</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* How It Works & Interactive 3-Portal Demo */}
-      <section id="how-it-works" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-extrabold text-slate-900">How SkillQuest Connect Works</h2>
-          <p className="mt-3 text-slate-600">
+      <section id="how-it-works" className="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-10">
+          <h2 className="text-3xl font-semibold text-ink">How SkillQuest Connect Works</h2>
+          <p className="mt-3 text-ink-2">
             Click through the interactive workflow below to see how Students, Volunteers, and Administrators collaborate.
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div className="bg-card rounded-card p-6 sm:p-8 border border-rule">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div className="flex flex-wrap gap-2">
               {workflowSteps.map((s, idx) => (
                 <button
+                  type="button"
                   key={s.title}
                   onClick={() => setDemoStep(idx)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                    demoStep === idx
-                      ? 'bg-[#10B981] text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  className={`hm-btn text-xs ${
+                    demoStep === idx ? 'hm-btn--primary' : ''
                   }`}
                 >
                   Step {idx + 1}: {s.role}
@@ -255,28 +225,29 @@ export default function LandingPage({ onOpenAuth }) {
               ))}
             </div>
             <button
+              type="button"
               onClick={() => setDemoStep((prev) => (prev + 1) % workflowSteps.length)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D1FAE5] text-emerald-900 text-xs font-semibold hover:bg-emerald-200 transition-colors cursor-pointer"
+              className="hm-btn text-xs"
             >
               <Play className="w-3.5 h-3.5" /> Next Step
             </button>
           </div>
 
-          <div className={`p-6 rounded-2xl border ${workflowSteps[demoStep].color} transition-all`}>
-            <span className="inline-block px-2.5 py-1 rounded-md bg-white/80 text-xs font-bold mb-2">
+          <div className={`p-6 rounded-stock border ${workflowSteps[demoStep].surface} transition-colors`}>
+            <span className="inline-block text-xs font-semibold text-ink-2 mb-2">
               {workflowSteps[demoStep].badge}
             </span>
-            <h3 className="text-xl font-bold">{workflowSteps[demoStep].title}</h3>
-            <p className="mt-2 text-sm opacity-90">{workflowSteps[demoStep].desc}</p>
+            <h3 className="text-xl font-semibold text-ink">{workflowSteps[demoStep].title}</h3>
+            <p className="mt-2 text-sm text-ink-2">{workflowSteps[demoStep].desc}</p>
           </div>
         </div>
       </section>
 
       {/* Learning Tracks */}
-      <section id="tracks" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl font-extrabold text-slate-900">Age-Based Learning Tracks</h2>
-          <p className="mt-3 text-slate-600">
+      <section id="tracks" className="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="max-w-2xl mb-10">
+          <h2 className="text-3xl font-semibold text-ink">Age-Based Learning Tracks</h2>
+          <p className="mt-3 text-ink-2">
             Tailored missions and mentoring themes designed for every stage of a student’s journey.
           </p>
         </div>
@@ -287,28 +258,27 @@ export default function LandingPage({ onOpenAuth }) {
             return (
               <div
                 key={track.id}
-                className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all"
+                className="bg-card rounded-card p-6 border border-rule"
               >
                 <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
-                  style={{ backgroundColor: track.bg, color: track.color }}
+                  className="w-12 h-12 rounded-stock flex items-center justify-center mb-4 bg-paper-2 text-ink border border-rule"
                 >
                   <Icon className="w-6 h-6" />
                 </div>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-slate-900">{track.name}</h3>
-                  <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xl font-semibold text-ink">{track.name}</h3>
+                  <span className="px-2.5 py-1 rounded-pill text-xs font-medium bg-paper-2 text-ink-2 border border-rule">
                     {track.ageGroup}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-slate-600">{track.tagline}</p>
+                <p className="mt-2 text-sm text-ink-2">{track.tagline}</p>
 
-                <div className="mt-5 pt-4 border-t border-slate-100">
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Key Topics</p>
+                <div className="mt-5 pt-4 border-t border-rule">
+                  <p className="text-xs font-medium text-muted mb-2">Key topics</p>
                   <ul className="space-y-1.5">
                     {track.topics.slice(0, 4).map((t) => (
-                      <li key={t} className="flex items-center gap-2 text-sm text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+                      <li key={t} className="flex items-center gap-2 text-sm text-ink-2">
+                        <CheckCircle2 className="w-4 h-4 text-ink shrink-0" />
                         {t}
                       </li>
                     ))}
@@ -321,31 +291,31 @@ export default function LandingPage({ onOpenAuth }) {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <div className="bg-[#D1FAE5]/40 border border-emerald-200/70 rounded-3xl p-8 text-center">
-          <h2 className="text-2xl font-extrabold text-slate-900">About SkillQuest Connect</h2>
-          <p className="mt-3 text-slate-700 leading-relaxed max-w-3xl mx-auto">
+      <section id="about" className="scroll-mt-20 py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="bg-paper-2 border border-rule rounded-card p-8">
+          <h2 className="text-2xl font-semibold text-ink">About SkillQuest Connect</h2>
+          <p className="mt-3 text-ink-2 leading-relaxed max-w-3xl">
             SkillQuest Connect unifies gamified student skill-building (<strong>SkillQuest</strong>), structured
             volunteer &amp; school mentoring (<strong>YouthConnect</strong>), and evidence-based programme evaluation
-            (<strong>Admin Impact Hub</strong>) aligned with Academic Course Outcomes CO1–CO6.
+            (<strong>Admin Impact Hub</strong>) built for measurable student growth and school impact.
           </p>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200/80 py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-          <div className="flex items-center gap-2 font-semibold text-slate-800">
-            <Sparkles className="w-4 h-4 text-[#10B981]" />
+      <footer className="bg-paper border-t border-rule py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+          <div className="flex items-center gap-2 font-semibold text-ink">
+            <Sparkles className="w-4 h-4 text-ink" />
             SkillQuest Connect
           </div>
           <div className="flex flex-wrap gap-6">
-            <a href="#about" className="hover:text-[#10B981]">About</a>
-            <a href="#how-it-works" className="hover:text-[#10B981]">How It Works</a>
-            <a href="#tracks" className="hover:text-[#10B981]">Programmes</a>
-            <a href="#impact" className="hover:text-[#10B981]">Impact</a>
+            <a href="#about" className="hover:text-ink transition-colors">About</a>
+            <a href="#how-it-works" className="hover:text-ink transition-colors">How It Works</a>
+            <a href="#tracks" className="hover:text-ink transition-colors">Programmes</a>
+            <a href="#impact" className="hover:text-ink transition-colors">Impact</a>
           </div>
-          <p className="text-xs text-slate-400">Community Mentoring &amp; Social Impact Platform</p>
+          <p className="text-xs text-muted">Community Mentoring &amp; Social Impact Platform</p>
         </div>
       </footer>
     </div>

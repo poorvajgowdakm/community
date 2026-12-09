@@ -1,29 +1,18 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { INITIAL_DATA, DEMO_USERS } from '../data/seedData';
 
-const STORAGE_KEY = 'skillquest_connect_data_v1';
-const AUTH_KEY = 'skillquest_connect_auth_v1';
+const AUTH_KEY = 'skillquest_session_v2';
 
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [data, setData] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return {
-          ...INITIAL_DATA,
-          ...parsed,
-          users: parsed.users || DEMO_USERS,
-          pendingUsers: parsed.pendingUsers || [],
-        };
-      }
-      return { ...INITIAL_DATA, users: DEMO_USERS, pendingUsers: [] };
-    } catch {
-      return { ...INITIAL_DATA, users: DEMO_USERS, pendingUsers: [] };
-    }
-  });
+  const [data, setData] = useState(() => ({
+    ...INITIAL_DATA,
+    users: DEMO_USERS,
+    pendingUsers: [],
+  }));
+  const hydratedRef = useRef(false);
+  const skipNextSaveRef = useRef(false);
 
   const [currentUser, setCurrentUser] = useState(() => {
     try {
@@ -37,11 +26,49 @@ export function AppProvider({ children }) {
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (e) {
-      console.error('Failed to persist data', e);
+    let active = true;
+    const fetchState = async () => {
+      try {
+        const res = await fetch('/api/state');
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (active && remote) {
+          skipNextSaveRef.current = true;
+          setData({
+            ...INITIAL_DATA,
+            ...remote,
+            users: remote.users || DEMO_USERS,
+            pendingUsers: remote.pendingUsers || [],
+          });
+          hydratedRef.current = true;
+        }
+      } catch {
+        // Fallback to local seed state when server is offline
+        hydratedRef.current = true;
+      }
+    };
+    fetchState();
+    const interval = setInterval(fetchState, 4000);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
     }
+    const timer = setTimeout(() => {
+      fetch('/api/state', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      }).catch(() => {});
+    }, 400);
+    return () => clearTimeout(timer);
   }, [data]);
 
   useEffect(() => {

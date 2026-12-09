@@ -15,14 +15,14 @@ export default function PortalLayout({
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full">
-      <div className="p-5 border-b border-slate-200/70">
+      <div className="p-5 border-b border-rule">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#10B981] text-white flex items-center justify-center shadow-xs">
+          <div className="w-9 h-9 rounded-stock bg-accent text-accent-ink flex items-center justify-center">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <span className="font-bold text-base text-slate-900 block leading-tight">SkillQuest</span>
-            <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold ${portalBadgeColor}`}>
+            <span className="font-display font-semibold text-base text-ink block leading-tight">SkillQuest</span>
+            <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-input text-[11px] font-semibold ${portalBadgeColor}`}>
               {portalName}
             </span>
           </div>
@@ -40,10 +40,10 @@ export default function PortalLayout({
                 onTabChange(item.id);
                 setMobileOpen(false);
               }}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-stock text-sm font-medium transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#10B981] text-white shadow-xs'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  ? 'bg-accent text-accent-ink'
+                  : 'text-muted hover:bg-paper-2 hover:text-ink'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />
@@ -73,9 +73,9 @@ export default function PortalLayout({
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F5F7] flex">
+    <div className="min-h-screen bg-paper flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 bg-white border-r border-slate-200/80 shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-64 bg-card border-r border-rule shrink-0 sticky top-0 h-screen">
         <SidebarContent />
       </aside>
 
@@ -97,7 +97,7 @@ export default function PortalLayout({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 bg-card border-b border-rule px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}

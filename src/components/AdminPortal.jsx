@@ -38,8 +38,6 @@ const NAV_ITEMS = [
   { id: 'schools', label: 'Schools & Locations', icon: School },
   { id: 'volunteers', label: 'Volunteers', icon: Users },
   { id: 'students', label: 'Students', icon: GraduationCap },
-  { id: 'co-tracker', label: 'Course Outcome Tracker', icon: Target },
-  { id: 'analytics', label: 'Impact Analytics', icon: BarChart3 },
   { id: 'feedback', label: 'Feedback', icon: MessageSquare },
   { id: 'reports', label: 'Reports', icon: FileBarChart },
 ];
@@ -500,7 +498,7 @@ export default function AdminPortal() {
 
       {activeTab === 'analytics' && (
         <div className="bg-white rounded-3xl p-6 border border-slate-200/80">
-          <h3 className="text-lg font-bold text-slate-900 mb-4">Course Outcome Achievement</h3>
+          <h3 className="text-lg font-bold text-slate-900 mb-4">Programme Activity &amp; Engagement</h3>
           <div className="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={coStats}>
@@ -532,9 +530,9 @@ export default function AdminPortal() {
 
       {activeTab === 'reports' && (
         <div className="bg-white rounded-3xl p-6 border border-slate-200/80 max-w-xl">
-          <h3 className="text-lg font-bold text-slate-900 mb-2">Programme Impact &amp; CO1–CO6 Reports</h3>
+          <h3 className="text-lg font-bold text-slate-900 mb-2">Programme Impact Reports</h3>
           <p className="text-sm text-slate-600 mb-5">
-            Export live calculated metrics and Course Outcome evidence as CSV or print as PDF.
+            Export live calculated school and student engagement metrics as CSV or print as PDF.
           </p>
           <div className="flex flex-wrap gap-3">
             <button
