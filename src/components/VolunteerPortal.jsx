@@ -20,7 +20,6 @@ import { calcAttendanceRate, calcStudentEngagement } from '../utils/calculations
 
 const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'schools', label: 'My Schools', icon: School },
   { id: 'groups', label: 'Student Groups', icon: Users },
   { id: 'students', label: 'Students', icon: GraduationCap },
   { id: 'create-quest', label: 'Create Quest', icon: PlusCircle },

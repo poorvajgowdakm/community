@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import LandingPage from './components/LandingPage';
 import AuthModal from './components/AuthModal';
@@ -7,9 +7,25 @@ import VolunteerPortal from './components/VolunteerPortal';
 import AdminPortal from './components/AdminPortal';
 
 function MainRouter() {
-  const { currentUser, toast } = useApp();
+  const { currentUser, logout, toast } = useApp();
   const [authOpen, setAuthOpen] = useState(false);
   const [authRole, setAuthRole] = useState('student');
+
+  useEffect(() => {
+    if (currentUser && window.location.hash !== '#portal') {
+      window.history.pushState({ portal: currentUser.role }, '', '#portal');
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      if (window.location.hash !== '#portal' && currentUser) {
+        logout();
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [currentUser, logout]);
 
   const handleOpenAuth = (role = 'student') => {
     setAuthRole(role);

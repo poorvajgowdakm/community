@@ -237,7 +237,7 @@ export function AppProvider({ children }) {
   };
 
   // Student submits a quest
-  const submitQuest = (questId, studentId, responseText) => {
+  const submitQuest = (questId, studentId, responseText, score = null) => {
     const newSub = {
       id: `sub-${Date.now()}`,
       questId,
@@ -245,13 +245,22 @@ export function AppProvider({ children }) {
       status: 'pending',
       submittedAt: new Date().toISOString().slice(0, 10),
       response: responseText,
+      score,
       rubricScore: null,
       volunteerComment: '',
     };
-    setData((prev) => ({
-      ...prev,
-      questSubmissions: [newSub, ...prev.questSubmissions],
-    }));
+    setData((prev) => {
+      const next = {
+        ...prev,
+        questSubmissions: [newSub, ...(prev.questSubmissions || [])],
+      };
+      fetch('/api/state', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(next),
+      }).catch(() => {});
+      return next;
+    });
     showToast('Quest submitted for volunteer review!');
   };
 

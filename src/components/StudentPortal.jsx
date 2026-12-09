@@ -211,7 +211,9 @@ export default function StudentPortal() {
                     return (
                       <div key={sub.id} className="p-3.5 rounded-2xl bg-[#F8FAF9] border border-slate-100">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-semibold text-slate-800">{q?.title}</p>
+                          <p className="text-sm font-semibold text-slate-800">
+                            {typeof q?.title === 'object' ? q.title[lang] : (q?.title || sub.questId)}
+                          </p>
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold capitalize ${
                               sub.status === 'approved'
@@ -278,49 +280,51 @@ export default function StudentPortal() {
       {activeTab === 'quests' && (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
-              {['all', 'explorers', 'builders', 'pathfinders'].map((tf) => (
-                <button
-                  key={tf}
-                  onClick={() => setTrackFilter(tf)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold capitalize cursor-pointer ${
-                    trackFilter === tf
-                      ? 'bg-[#10B981] text-white'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
-                  }`}
-                >
-                  {tf === 'all' ? 'All Tracks' : tf}
-                </button>
-              ))}
+            <div>
+              <h2 className="text-lg font-semibold text-ink capitalize">
+                {student.trackId} Quests
+              </h2>
+              <p className="text-xs text-muted">
+                Complete all 3 quests in your assigned track (50 marks total).
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={() => setLang((prev) => (prev === 'kn' ? 'en' : 'kn'))}
+              className="hm-btn text-xs min-h-[34px] px-3"
+            >
+              {lang === 'kn' ? 'Switch to English' : 'ಕನ್ನಡಕ್ಕೆ ಬದಲಾಯಿಸಿ'}
+            </button>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {data.quests
-              .filter((q) => trackFilter === 'all' || q.trackId === trackFilter)
+              .filter((q) => (q.track || q.trackId) === student.trackId)
               .map((q) => {
                 const sub = mySubmissions.find((s) => s.questId === q.id);
+                const qTitle = typeof q.title === 'object' ? q.title[lang] : q.title;
+                const qDesc = typeof q.description === 'object' ? q.description[lang] : q.description;
                 return (
                   <div
                     key={q.id}
-                    className="bg-white rounded-3xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-all"
+                    className="bg-white rounded-3xl p-5 border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-colors"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
                         <span className="px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-sky-800 text-[11px] font-bold">
-                          {q.coMapping.join(', ')}
+                          {q.topic || 'Quest'}
                         </span>
-                        <span className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] text-amber-800 text-[11px] font-bold">
-                          +{q.xpReward} XP
+                        <span className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] text-amber-800 text-[11px] font-bold tabular-nums">
+                          {q.totalMarks || 20} Marks
                         </span>
                       </div>
-                      <h3 className="text-base font-bold text-slate-900">{q.title}</h3>
-                      <p className="text-xs text-slate-600 mt-1.5 line-clamp-3">{q.description}</p>
+                      <h3 className="text-base font-bold text-slate-900">{qTitle}</h3>
+                      <p className="text-xs text-slate-600 mt-1.5 line-clamp-3">{qDesc}</p>
                     </div>
 
                     <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                      <span className="text-xs text-slate-500 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {q.estimatedTime}
+                      <span className="text-xs text-slate-500 flex items-center gap-1 capitalize">
+                        <Clock className="w-3.5 h-3.5" /> {q.track || q.trackId}
                       </span>
                       {sub ? (
                         <span
@@ -350,61 +354,50 @@ export default function StudentPortal() {
 
       {activeTab === 'assessments' && (
         <div className="grid lg:grid-cols-2 gap-6">
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/80">
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Skill Self-Assessment (1–5)</h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Rate your confidence before (Baseline) and after (Final) completing your mentoring module.
+          <div className="bg-card rounded-card p-6 border border-rule">
+            <h3 className="text-lg font-semibold text-ink mb-2">Quest-Based Skill Assessment (0–5)</h3>
+            <p className="text-xs text-muted mb-5">
+              Your 6 skill aspects are scored automatically from your answers in the 3 {student.trackId} quests.
             </p>
-
-            <div className="flex gap-2 mb-5">
-              {['baseline', 'final'].map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setAsmType(t)}
-                  className={`px-4 py-2 rounded-xl text-xs font-semibold capitalize cursor-pointer ${
-                    asmType === t ? 'bg-[#10B981] text-white' : 'bg-slate-100 text-slate-600'
-                  }`}
-                >
-                  {t} Assessment
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-4">
-              {SKILL_KEYS.map((sk) => (
-                <div key={sk.key} className="flex items-center justify-between gap-4">
-                  <span className="text-sm font-medium text-slate-700">{sk.label}</span>
-                  <div className="flex gap-1.5">
-                    {[1, 2, 3, 4, 5].map((val) => (
-                      <button
-                        key={val}
-                        type="button"
-                        onClick={() => setAsmScores((prev) => ({ ...prev, [sk.key]: val }))}
-                        className={`w-8 h-8 rounded-lg text-xs font-bold cursor-pointer ${
-                          asmScores[sk.key] === val
-                            ? 'bg-[#10B981] text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
-                      >
-                        {val}
-                      </button>
-                    ))}
-                  </div>
+            {(() => {
+              const q1 = mySubmissions.find((s) => s.questId.endsWith('-q1'));
+              const q2 = mySubmissions.find((s) => s.questId.endsWith('-q2'));
+              const q3 = mySubmissions.find((s) => s.questId.endsWith('-q3'));
+              const toFive = (sub, total) =>
+                sub && typeof sub.score === 'number'
+                  ? Number((1 + (sub.score / total) * 4).toFixed(1))
+                  : 0;
+              const q1Score = toFive(q1, 20);
+              const q2Score = toFive(q2, 10);
+              const q3Score = toFive(q3, 20);
+              const rows = [
+                { label: 'Communication', score: q1Score, source: 'Quest 1' },
+                { label: 'Leadership', score: q1Score, source: 'Quest 1' },
+                { label: 'Teamwork', score: q1Score, source: 'Quest 1' },
+                { label: 'Problem-Solving', score: q2Score, source: 'Quest 2' },
+                { label: 'Environmental', score: q2Score, source: 'Quest 2' },
+                { label: 'Digital Resp.', score: q3Score, source: 'Quest 3' },
+              ];
+              return (
+                <div className="space-y-3">
+                  {rows.map((r) => (
+                    <div key={r.label} className="flex items-center justify-between p-3 rounded-stock bg-paper border border-rule">
+                      <div>
+                        <p className="text-sm font-semibold text-ink">{r.label}</p>
+                        <p className="text-xs text-muted">{r.source}</p>
+                      </div>
+                      <span className="text-base font-semibold text-accent tabular-nums">
+                        {r.score} / 5
+                      </span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-
-            <button
-              onClick={() => submitAssessment(student.id, asmType, asmScores)}
-              className="mt-6 w-full py-3 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-sm font-semibold cursor-pointer"
-            >
-              Save {asmType === 'baseline' ? 'Baseline' : 'Final'} Assessment
-            </button>
+              );
+            })()}
           </div>
 
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/80">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Before &amp; After Radar</h3>
+          <div className="bg-card rounded-card p-6 border border-rule">
+            <h3 className="text-lg font-semibold text-ink mb-4">Skill Profile Radar</h3>
             <div className="h-72">
               <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={radarData}>
@@ -412,7 +405,7 @@ export default function StudentPortal() {
                   <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11 }} />
                   <PolarRadiusAxis domain={[0, 5]} />
                   <Radar name="Baseline" dataKey="Baseline" stroke="#94A3B8" fill="#94A3B8" fillOpacity={0.3} />
-                  <Radar name="Final" dataKey="Final" stroke="#10B981" fill="#10B981" fillOpacity={0.4} />
+                  <Radar name="Final" dataKey="Final" stroke="#166534" fill="#166534" fillOpacity={0.4} />
                   <Legend />
                 </RadarChart>
               </ResponsiveContainer>
@@ -422,30 +415,32 @@ export default function StudentPortal() {
       )}
 
       {activeTab === 'achievements' && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {BADGES.map((b) => {
-            const unlocked = student.badges.includes(b.id);
+        <div className="grid sm:grid-cols-3 gap-5">
+          {[
+            { id: 'q1', name: 'Teamwork & Respect', desc: 'Completed Quest 1 (20 Marks)', suffix: '-q1' },
+            { id: 'q2', name: 'Maths in Words', desc: 'Completed Quest 2 (10 Marks)', suffix: '-q2' },
+            { id: 'q3', name: 'Predict the Output & Safe AI', desc: 'Completed Quest 3 (20 Marks)', suffix: '-q3' },
+          ].map((b) => {
+            const sub = mySubmissions.find((s) => s.questId.endsWith(b.suffix));
+            const unlocked = Boolean(sub);
             return (
               <div
                 key={b.id}
-                className={`bg-white rounded-3xl p-6 border ${
-                  unlocked ? 'border-emerald-200 shadow-xs' : 'border-slate-200/60 opacity-60'
+                className={`bg-card rounded-card p-6 border ${
+                  unlocked ? 'border-accent' : 'border-rule opacity-60'
                 }`}
               >
-                <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center mb-4"
-                  style={{ backgroundColor: b.bg, color: b.color }}
-                >
+                <div className="w-12 h-12 rounded-stock flex items-center justify-center mb-4 bg-mint text-accent-deep">
                   <Award className="w-6 h-6" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900">{b.name}</h3>
-                <p className="text-xs text-slate-600 mt-1">{b.description}</p>
+                <h3 className="text-base font-semibold text-ink">{b.name}</h3>
+                <p className="text-xs text-muted mt-1">{b.desc}</p>
                 <span
-                  className={`inline-block mt-3 px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                    unlocked ? 'bg-[#D1FAE5] text-emerald-800' : 'bg-slate-100 text-slate-500'
+                  className={`inline-block mt-3 px-2.5 py-1 rounded-pill text-xs font-semibold ${
+                    unlocked ? 'bg-mint text-accent-deep' : 'bg-paper-2 text-muted'
                   }`}
                 >
-                  {unlocked ? 'Unlocked' : 'Locked'}
+                  {unlocked ? `Unlocked (${sub.score ?? 0} marks)` : 'Locked'}
                 </span>
               </div>
             );

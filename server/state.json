@@ -67,12 +67,12 @@
   ],
   "students": [
     {
-      "id": "stu-1796830695418",
-      "name": "Pranav",
+      "id": "stu-1796837232493",
+      "name": "Pavan",
       "classLevel": "Class 8",
       "schoolId": "s1",
       "groupId": "g1",
-      "trackId": "explorers",
+      "trackId": "builders",
       "xp": 0,
       "level": 1,
       "streak": 0,
@@ -1065,7 +1065,7 @@
                 },
                 {
                   "en": "Ask a teacher or mentor for help",
-                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಮಾ���್ಗದರ್ಶಕರ ಸಹಾಯ ಕೇಳಿ"
+                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಮಾರ್ಗದರ್ಶಕರ ಸಹಾಯ ಕೇಳಿ"
                 },
                 {
                   "en": "Break things",
@@ -1468,7 +1468,7 @@
                 },
                 {
                   "en": "No, AI is always 100% right",
-                  "kn": "ಇಲ್ಲ, AI ಯಾ���ಾಗಲೂ 100% ಸರಿ"
+                  "kn": "ಇಲ್ಲ, AI ಯಾವಾಗಲೂ 100% ಸರಿ"
                 },
                 {
                   "en": "Only on Sundays",
@@ -1546,7 +1546,7 @@
                 },
                 {
                   "en": "A teacher or parent",
-                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಪೋಷಕರನ್ನು"
+                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಪೋಷಕರನ್ನ��"
                 },
                 {
                   "en": "Nobody",
@@ -2351,12 +2351,12 @@
       "schoolId": "s1"
     },
     {
-      "id": "u-1796830695418",
-      "email": "pranav@mail",
+      "id": "u-1796837232493",
+      "email": "pavan@mail",
       "password": "skill@123",
       "role": "student",
-      "name": "Pranav",
-      "profileId": "stu-1796830695418"
+      "name": "Pavan",
+      "profileId": "stu-1796837232493"
     }
   ],
   "pendingUsers": []
