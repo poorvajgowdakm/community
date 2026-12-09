@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
   Users,
@@ -20,6 +20,34 @@ import { LEARNING_TRACKS } from '../data/seedData';
 export default function LandingPage({ onOpenAuth }) {
   const { data } = useApp();
   const [demoStep, setDemoStep] = useState(0);
+  const [activeSection, setActiveSection] = useState('home');
+
+  const navLinks = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'how-it-works', label: 'How It Works' },
+    { id: 'tracks', label: 'Learning Tracks' },
+    { id: 'impact', label: 'Our Impact' },
+  ];
+
+  useEffect(() => {
+    const ids = ['home', 'about', 'how-it-works', 'tracks', 'impact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length > 0) {
+          visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.4, 0.7] }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const workflowSteps = [
     {
@@ -79,12 +107,24 @@ export default function LandingPage({ onOpenAuth }) {
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
-            <a href="#home" className="hover:text-ink transition-colors">Home</a>
-            <a href="#about" className="hover:text-ink transition-colors">About</a>
-            <a href="#how-it-works" className="hover:text-ink transition-colors">How It Works</a>
-            <a href="#tracks" className="hover:text-ink transition-colors">Learning Tracks</a>
-            <a href="#impact" className="hover:text-ink transition-colors">Our Impact</a>
+          <nav className="hidden md:flex items-center gap-7 text-sm">
+            {navLinks.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => setActiveSection(item.id)}
+                  className={`py-1 border-b-2 transition-colors ${
+                    isActive
+                      ? 'font-bold text-ink border-accent'
+                      : 'font-medium text-muted border-transparent hover:text-ink'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-3">
@@ -171,36 +211,20 @@ export default function LandingPage({ onOpenAuth }) {
         </div>
       </section>
 
-      {/* Live Community Impact Counters */}
-      <section id="impact" className="scroll-mt-20 py-12 bg-paper-2 border-y border-rule">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            <div className="p-5 rounded-card bg-card border border-rule">
-              <Users className="w-5 h-5 text-ink-2 mb-2" />
-              <p className="text-3xl font-semibold text-ink">{data.students.length}</p>
-              <p className="text-sm text-muted mt-1">Registered Students</p>
-            </div>
-            <div className="p-5 rounded-card bg-card border border-rule">
-              <ShieldCheck className="w-5 h-5 text-ink-2 mb-2" />
-              <p className="text-3xl font-semibold text-ink">{data.volunteers.length}</p>
-              <p className="text-sm text-muted mt-1">Active Volunteers</p>
-            </div>
-            <div className="p-5 rounded-card bg-card border border-rule">
-              <School className="w-5 h-5 text-ink-2 mb-2" />
-              <p className="text-3xl font-semibold text-ink">{data.schools.filter((s) => s.status === 'Active').length}</p>
-              <p className="text-sm text-muted mt-1">Participating Schools</p>
-            </div>
-            <div className="p-5 rounded-card bg-card border border-rule">
-              <CalendarCheck className="w-5 h-5 text-ink-2 mb-2" />
-              <p className="text-3xl font-semibold text-ink">{data.mentoringSessions.length}</p>
-              <p className="text-sm text-muted mt-1">Mentoring Sessions</p>
-            </div>
-          </div>
+      {/* About Section */}
+      <section id="about" className="scroll-mt-20 py-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div className="bg-paper-2 border border-rule rounded-card p-8">
+          <h2 className="text-2xl font-semibold text-ink">About SkillQuest Connect</h2>
+          <p className="mt-3 text-ink-2 leading-relaxed max-w-3xl">
+            SkillQuest Connect unifies gamified student skill-building (<strong>SkillQuest</strong>), structured
+            volunteer &amp; school mentoring (<strong>YouthConnect</strong>), and evidence-based programme evaluation
+            (<strong>Admin Impact Hub</strong>) built for measurable student growth and school impact.
+          </p>
         </div>
       </section>
 
       {/* How It Works & Interactive 3-Portal Demo */}
-      <section id="how-it-works" className="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <section id="how-it-works" className="scroll-mt-20 py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10">
           <h2 className="text-3xl font-semibold text-ink">How SkillQuest Connect Works</h2>
           <p className="mt-3 text-ink-2">
@@ -244,7 +268,7 @@ export default function LandingPage({ onOpenAuth }) {
       </section>
 
       {/* Learning Tracks */}
-      <section id="tracks" className="scroll-mt-20 py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <section id="tracks" className="scroll-mt-20 py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
         <div className="max-w-2xl mb-10">
           <h2 className="text-3xl font-semibold text-ink">Age-Based Learning Tracks</h2>
           <p className="mt-3 text-ink-2">
@@ -290,15 +314,37 @@ export default function LandingPage({ onOpenAuth }) {
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="scroll-mt-20 py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="bg-paper-2 border border-rule rounded-card p-8">
-          <h2 className="text-2xl font-semibold text-ink">About SkillQuest Connect</h2>
-          <p className="mt-3 text-ink-2 leading-relaxed max-w-3xl">
-            SkillQuest Connect unifies gamified student skill-building (<strong>SkillQuest</strong>), structured
-            volunteer &amp; school mentoring (<strong>YouthConnect</strong>), and evidence-based programme evaluation
-            (<strong>Admin Impact Hub</strong>) built for measurable student growth and school impact.
-          </p>
+      {/* Live Community Impact Counters */}
+      <section id="impact" className="scroll-mt-20 py-14 bg-paper-2 border-y border-rule">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-8">
+            <h2 className="text-3xl font-semibold text-ink">Our Impact</h2>
+            <p className="mt-2 text-ink-2">
+              Live community numbers across participating schools, students, and mentors.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <Users className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink tabular-nums">{data.students.length}</p>
+              <p className="text-sm text-muted mt-1">Registered Students</p>
+            </div>
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <ShieldCheck className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink tabular-nums">{data.volunteers.length}</p>
+              <p className="text-sm text-muted mt-1">Active Volunteers</p>
+            </div>
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <School className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink tabular-nums">{data.schools.filter((s) => s.status === 'Active').length}</p>
+              <p className="text-sm text-muted mt-1">Participating Schools</p>
+            </div>
+            <div className="p-5 rounded-card bg-card border border-rule">
+              <CalendarCheck className="w-5 h-5 text-ink-2 mb-2" />
+              <p className="text-3xl font-semibold text-ink tabular-nums">{data.mentoringSessions.length}</p>
+              <p className="text-sm text-muted mt-1">Mentoring Sessions</p>
+            </div>
+          </div>
         </div>
       </section>
 

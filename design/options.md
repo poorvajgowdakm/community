@@ -4,7 +4,8 @@ Pick one of these three human-crafted directions to lock into `design/DESIGN.md`
 
 ## Option A — Editorial Paper & Ink (Recommended)
 - **Feel**: Like a well-printed independent magazine or civic workbook.
-- **Palette**: Warm off-white paper (`#FBF9F5`), deep charcoal ink (`#18181B`), forest green primary (`#166534`), muted stone borders (`#E4E0D8`).
+- **Palette**: Warm off-white paper (`#FBF9F5`), deep charcoa
+l ink (`#18181B`), forest green primary (`#166534`), muted stone borders (`#E4E0D8`).
 - **Typography**: `Newsreader` or `Instrument Serif` for headlines + `Plus Jakarta Sans` for UI and tables.
 - **Best for**: Making `SkillQuest Connect` feel trustworthy, grounded, and distinctly non-template.
 
