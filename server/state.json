@@ -65,21 +65,7 @@
       "trackId": "pathfinders"
     }
   ],
-  "students": [
-    {
-      "id": "stu-1796837232493",
-      "name": "Pavan",
-      "classLevel": "Class 8",
-      "schoolId": "s1",
-      "groupId": "g1",
-      "trackId": "builders",
-      "xp": 0,
-      "level": 1,
-      "streak": 0,
-      "badges": [],
-      "active": true
-    }
-  ],
+  "students": [],
   "quests": [
     {
       "id": "exp-q1",
@@ -1546,7 +1532,7 @@
                 },
                 {
                   "en": "A teacher or parent",
-                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಪೋಷಕರನ್ನ��"
+                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಪೋಷಕರನ್ನು"
                 },
                 {
                   "en": "Nobody",
@@ -2349,14 +2335,6 @@
       "profileId": "v3",
       "volunteerId": "v3",
       "schoolId": "s1"
-    },
-    {
-      "id": "u-1796837232493",
-      "email": "pavan@mail",
-      "password": "skill@123",
-      "role": "student",
-      "name": "Pavan",
-      "profileId": "stu-1796837232493"
     }
   ],
   "pendingUsers": []

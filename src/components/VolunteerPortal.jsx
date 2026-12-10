@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
 import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Legend,
+} from 'recharts';
+import {
   LayoutDashboard,
   School,
   Users,
@@ -625,17 +634,93 @@ export default function VolunteerPortal() {
       )}
 
       {activeTab === 'reports' && (
-        <div className="bg-white rounded-3xl p-6 border border-slate-200/80 max-w-xl">
-          <h3 className="text-lg font-bold text-slate-900 mb-2">Volunteer Reports</h3>
-          <p className="text-sm text-slate-600 mb-5">
-            Download real-time student participation, XP, and engagement metrics for your assigned groups.
-          </p>
-          <button
-            onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#10B981] text-white text-sm font-semibold cursor-pointer"
-          >
-            <Download className="w-4 h-4" /> Export Student Report (CSV)
-          </button>
+        <div className="bg-card rounded-card p-6 border border-rule space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 className="text-lg font-semibold text-ink">Volunteer Reports &amp; Student Statistics</h3>
+              <p className="text-sm text-muted">
+                All students in your track with their quest marks and participation statistics.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={handleExportCSV}
+                className="hm-btn hm-btn--primary text-sm"
+              >
+                <Download className="w-4 h-4" /> Export Student Report (CSV)
+              </button>
+              <button
+                onClick={() => window.print()}
+                className="hm-btn text-sm"
+              >
+                Print / Save PDF
+              </button>
+            </div>
+          </div>
+
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={myStudents.map((stu) => {
+                  const subs = mySubmissions.filter((s) => s.studentId === stu.id);
+                  const q1 = subs.find((s) => s.questId.endsWith('-q1'));
+                  const q2 = subs.find((s) => s.questId.endsWith('-q2'));
+                  const q3 = subs.find((s) => s.questId.endsWith('-q3'));
+                  return {
+                    name: stu.name,
+                    'Quest 1 (20m)': Number(q1?.score) || 0,
+                    'Quest 2 (10m)': Number(q2?.score) || 0,
+                    'Quest 3 (20m)': Number(q3?.score) || 0,
+                  };
+                })}
+              >
+                <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+                <YAxis domain={[0, 20]} tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="Quest 1 (20m)" fill="#166534" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Quest 2 (10m)" fill="#1D4ED8" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Quest 3 (20m)" fill="#B45309" radius={[4, 4, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr className="border-b border-rule text-muted">
+                  <th className="py-2.5 pr-4 font-semibold">Student Name</th>
+                  <th className="py-2.5 pr-4 font-semibold">Class</th>
+                  <th className="py-2.5 pr-4 font-semibold">Quests Done</th>
+                  <th className="py-2.5 pr-4 font-semibold">Total Marks</th>
+                  <th className="py-2.5 font-semibold">XP</th>
+                </tr>
+              </thead>
+              <tbody>
+                {myStudents.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="py-6 text-center text-muted">
+                      No students in your track yet.
+                    </td>
+                  </tr>
+                ) : (
+                  myStudents.map((stu) => {
+                    const subs = mySubmissions.filter((s) => s.studentId === stu.id);
+                    const totalMarks = subs.reduce((acc, s) => acc + (Number(s.score) || 0), 0);
+                    return (
+                      <tr key={stu.id} className="border-b border-rule/60">
+                        <td className="py-2.5 pr-4 font-medium text-ink">{stu.name}</td>
+                        <td className="py-2.5 pr-4 text-ink-2">{stu.className || stu.grade || '-'}</td>
+                        <td className="py-2.5 pr-4 tabular-nums text-ink-2">{subs.length} / 3</td>
+                        <td className="py-2.5 pr-4 font-semibold text-ink tabular-nums">{totalMarks} / 50</td>
+                        <td className="py-2.5 tabular-nums text-ink-2">{stu.xp || 0}</td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

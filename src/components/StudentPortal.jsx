@@ -80,7 +80,7 @@ export default function StudentPortal() {
 
   const student = data.students.find((s) => s.id === currentUser?.profileId) || data.students[0];
   const school = data.schools.find((s) => s.id === student.schoolId);
-  const group = data.studentGroups.find((g) => g.id === student.groupId);
+  const group = (data.studentGroups || []).find((g) => g.trackId === student.trackId) || (data.studentGroups || []).find((g) => g.id === student.groupId);
   const track = LEARNING_TRACKS.find((t) => t.id === student.trackId);
 
   const mySubmissions = data.questSubmissions.filter((s) => s.studentId === student.id);

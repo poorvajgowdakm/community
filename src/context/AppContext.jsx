@@ -37,6 +37,17 @@ export function AppProvider({ children }) {
           setData({
             ...INITIAL_DATA,
             ...remote,
+            schools: remote.schools || INITIAL_DATA.schools,
+            volunteers: remote.volunteers || INITIAL_DATA.volunteers,
+            studentGroups: remote.studentGroups || INITIAL_DATA.studentGroups,
+            students: remote.students || [],
+            quests: remote.quests || INITIAL_DATA.quests,
+            questSubmissions: remote.questSubmissions || [],
+            questAssignments: remote.questAssignments || [],
+            mentoringSessions: remote.mentoringSessions || [],
+            attendance: remote.attendance || [],
+            assessments: remote.assessments || [],
+            feedback: remote.feedback || [],
             users: remote.users || DEMO_USERS,
             pendingUsers: remote.pendingUsers || [],
           });
@@ -153,7 +164,7 @@ export function AppProvider({ children }) {
 
       if (pend.role === 'student') {
         profileId = `stu-${Date.now()}`;
-        const group = prev.studentGroups.find((g) => g.schoolId === pend.schoolId) || prev.studentGroups[0];
+        const group = prev.studentGroups.find((g) => g.trackId === pend.trackId) || prev.studentGroups.find((g) => g.schoolId === pend.schoolId) || prev.studentGroups[0];
         newStudents = [
           ...prev.students,
           {
