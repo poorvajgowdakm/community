@@ -65,7 +65,47 @@
       "trackId": "pathfinders"
     }
   ],
-  "students": [],
+  "students": [
+    {
+      "id": "stu-1796891857872",
+      "name": "Ravi",
+      "classLevel": "Class 6",
+      "schoolId": "s1",
+      "groupId": "g1",
+      "trackId": "explorers",
+      "xp": 0,
+      "level": 1,
+      "streak": 0,
+      "badges": [],
+      "active": true
+    },
+    {
+      "id": "stu-1796891862681",
+      "name": "Pranav",
+      "classLevel": "Class 6",
+      "schoolId": "s1",
+      "groupId": "g1",
+      "trackId": "explorers",
+      "xp": 0,
+      "level": 1,
+      "streak": 0,
+      "badges": [],
+      "active": true
+    },
+    {
+      "id": "stu-1796891867702",
+      "name": "Suraksha",
+      "classLevel": "Class 6",
+      "schoolId": "s1",
+      "groupId": "g1",
+      "trackId": "explorers",
+      "xp": 0,
+      "level": 1,
+      "streak": 0,
+      "badges": [],
+      "active": true
+    }
+  ],
   "quests": [
     {
       "id": "exp-q1",
@@ -589,7 +629,7 @@
               "marks": 2,
               "text": {
                 "en": "Predict the output of this code.",
-                "kn": "ಈ ಕೋಡ್‌ನ ಔಟ್‌ಪುಟ್ ಏನಾಗುತ್ತದೆ ಎಂದು ಊಹಿಸಿ."
+                "kn": "ಈ ಕೋಡ್‌ನ ಔಟ್‌ಪುಟ್ ಏನಾಗ�����ತ್ತದೆ ಎಂದು ಊಹಿಸಿ."
               },
               "code": "a = 3\nb = 4\nc = a * b\nprint(c)",
               "options": [
@@ -709,7 +749,7 @@
               "options": [
                 {
                   "en": "Yes, always check with a teacher or book",
-                  "kn": "ಹೌದು, ಯಾವಾಗಲೂ ಶಿಕ್ಷಕರು ಅಥವಾ ಪುಸ್ತಕದಿಂದ ಪರಿಶೀಲಿಸಿ"
+                  "kn": "ಹೌದು, ಯಾವಾಗಲೂ ಶಿಕ್ಷಕರ�� ಅಥವಾ ಪುಸ್ತಕದಿಂದ ಪರಿಶೀಲಿಸಿ"
                 },
                 {
                   "en": "No, AI is always 100% right",
@@ -886,7 +926,7 @@
               "marks": 2,
               "text": {
                 "en": "Your team wins a prize for a project. Who should get the credit?",
-                "kn": "ನಿಮ್ಮ ತಂಡವು ಪ್ರಾಜೆಕ್ಟ್‌ಗೆ ಬಹುಮಾನ ಗೆದ್ದಿದೆ. ಯಾರಿಗೆ ಶ್ರೇಯಸ್ಸು ಸಿಗಬೇಕು?"
+                "kn": "ನಿಮ್ಮ ತಂಡವು ಪ್ರಾಜೆಕ್ಟ್‌ಗೆ ಬಹುಮಾನ ಗೆದ್ದಿದೆ. ಯಾರಿಗ��� ಶ್ರೇಯಸ್ಸು ಸಿಗಬೇಕು?"
               },
               "options": [
                 {
@@ -938,7 +978,7 @@
               "marks": 2,
               "text": {
                 "en": "A teammate makes a small mistake. How should you respond?",
-                "kn": "ನಿಮ್ಮ ತಂಡದ ಸದಸ್ಯರು ಸಣ್ಣ ತಪ್ಪು ಮಾಡಿದ್ದಾರೆ. ನೀವು ಹೇಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಕು?"
+                "kn": "ನಿಮ್ಮ ತಂಡದ ಸದಸ್ಯರು ಸಣ್��� ತಪ್ಪು ಮಾಡಿದ್ದಾರೆ. ನೀವು ಹೇಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಕು?"
               },
               "options": [
                 {
@@ -1051,7 +1091,7 @@
                 },
                 {
                   "en": "Ask a teacher or mentor for help",
-                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಮಾರ್ಗದರ್ಶಕರ ಸಹಾಯ ಕೇಳಿ"
+                  "kn": "ಶಿಕ್ಷಕರು ಅಥವಾ ಮಾ���್ಗದರ್ಶಕರ ಸಹಾಯ ಕೇಳಿ"
                 },
                 {
                   "en": "Break things",
@@ -1198,7 +1238,7 @@
               "marks": 2,
               "text": {
                 "en": "Sheela walks 3 km in the morning and 2 km in the evening. How many km in total?",
-                "kn": "ಶೀಲಾ ಬೆಳಿಗ್ಗೆ 3 ಕಿ.ಮೀ ಮತ್ತು ಸಂಜೆ 2 ಕಿ.ಮೀ ನಡೆಯುತ್ತಾಳೆ. ಒಟ್ಟು ಎಷ್ಟು ಕಿ.ಮೀ?"
+                "kn": "ಶೀಲಾ ಬೆಳಿ��್ಗೆ 3 ಕಿ.ಮೀ ಮತ್ತು ಸಂಜೆ 2 ಕಿ.ಮೀ ನಡೆಯುತ್ತಾಳೆ. ಒಟ್ಟು ಎಷ್ಟು ಕಿ.ಮೀ?"
               },
               "options": [
                 {
@@ -1575,7 +1615,7 @@
               "marks": 2,
               "text": {
                 "en": "A teammate is slow in group work. What should you do?",
-                "kn": "ಗುಂಪು ಕೆಲಸದಲ್ಲಿ ನಿಮ್ಮ ಸ್ನೇಹಿತ ನಿಧಾನವಾಗಿದ್ದಾನೆ. ನೀವು ಏನು ಮಾಡಬೇಕು?"
+                "kn": "ಗುಂಪು ಕೆಲಸದಲ್ಲಿ ನಿಮ್ಮ ಸ್ನೇಹಿತ ನಿಧಾನವಾಗಿದ್ದಾನೆ. ��ೀವು ಏನು ಮಾಡಬೇಕು?"
               },
               "options": [
                 {
@@ -1679,7 +1719,7 @@
               "marks": 2,
               "text": {
                 "en": "A teammate makes a small mistake. How should you respond?",
-                "kn": "ನಿಮ್ಮ ತಂಡದ ಸದಸ್ಯರು ಸಣ್ಣ ತಪ್ಪು ಮಾಡಿದ್ದಾರೆ. ನೀವು ಹೇಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇಕು?"
+                "kn": "ನಿಮ್ಮ ತಂಡದ ಸದಸ್ಯರು ಸಣ್ಣ ತಪ್ಪು ಮಾಡಿದ್ದಾರೆ. ನೀವು ಹೇಗೆ ಪ್ರತಿಕ್ರಿಯಿಸಬೇ��ು?"
               },
               "options": [
                 {
@@ -1774,7 +1814,7 @@
                 },
                 {
                   "en": "Get angry",
-                  "kn": "ಕೋಪಗೊಳ್ಳಿ"
+                  "kn": "ಕೋಪ���ೊಳ್ಳಿ"
                 }
               ],
               "correct": 2
@@ -1796,7 +1836,7 @@
                 },
                 {
                   "en": "Break things",
-                  "kn": "ವಸ್ತುಗಳನ್ನು ಒಡೆಯಿರಿ"
+                  "kn": "ವಸ್ತುಗಳನ್ನು ��ಡೆಯಿ��ಿ"
                 },
                 {
                   "en": "Walk out of school",
@@ -1939,7 +1979,7 @@
               "marks": 2,
               "text": {
                 "en": "Sheela walks 3 km in the morning and 2 km in the evening. How many km in total?",
-                "kn": "ಶೀಲಾ ಬೆಳಿಗ್ಗೆ 3 ಕಿ.ಮೀ ಮತ್ತು ಸಂಜೆ 2 ಕಿ.ಮೀ ನಡೆಯುತ್ತಾಳೆ. ಒಟ್ಟು ಎಷ್ಟು ಕಿ.ಮೀ?"
+                "kn": "ಶೀಲಾ ಬೆಳಿಗ್ಗೆ 3 ಕಿ.ಮೀ ಮತ್ತು ಸಂಜೆ 2 ಕಿ.ಮೀ ನಡೆಯುತ್ತಾಳೆ. ಒಟ್ಟು ���ಷ್ಟು ಕಿ.ಮೀ?"
               },
               "options": [
                 {
@@ -2292,7 +2332,41 @@
     }
   ],
   "submissions": [],
-  "questSubmissions": [],
+  "questSubmissions": [
+    {
+      "id": "sub-1796892641775",
+      "questId": "exp-q2",
+      "studentId": "stu-1796891867702",
+      "status": "pending",
+      "submittedAt": "2026-12-10",
+      "response": "Score: 10/10",
+      "score": 10,
+      "rubricScore": null,
+      "volunteerComment": ""
+    },
+    {
+      "id": "sub-1796892389247",
+      "questId": "exp-q1",
+      "studentId": "stu-1796891862681",
+      "status": "pending",
+      "submittedAt": "2026-12-10",
+      "response": "Score: 14/20",
+      "score": 14,
+      "rubricScore": null,
+      "volunteerComment": ""
+    },
+    {
+      "id": "sub-1796892305024",
+      "questId": "exp-q1",
+      "studentId": "stu-1796891867702",
+      "status": "pending",
+      "submittedAt": "2026-12-10",
+      "response": "Score: 20/20",
+      "score": 20,
+      "rubricScore": null,
+      "volunteerComment": ""
+    }
+  ],
   "questAssignments": [],
   "mentoringSessions": [],
   "attendance": [],
@@ -2335,6 +2409,30 @@
       "profileId": "v3",
       "volunteerId": "v3",
       "schoolId": "s1"
+    },
+    {
+      "id": "u-1796891857872",
+      "email": "ravi@gmail.com",
+      "password": "ravi12",
+      "role": "student",
+      "name": "Ravi",
+      "profileId": "stu-1796891857872"
+    },
+    {
+      "id": "u-1796891862681",
+      "email": "pranav@mail",
+      "password": "skill@123",
+      "role": "student",
+      "name": "Pranav",
+      "profileId": "stu-1796891862681"
+    },
+    {
+      "id": "u-1796891867702",
+      "email": "suraksha@mail",
+      "password": "skill@123",
+      "role": "student",
+      "name": "Suraksha",
+      "profileId": "stu-1796891867702"
     }
   ],
   "pendingUsers": []
